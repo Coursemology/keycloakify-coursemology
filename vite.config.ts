@@ -18,32 +18,13 @@ export default defineConfig({
           default: "",
         },
       ],
+      // One jar, for Keycloak 26. The 22-to-25 jar differs only by bundling
+      // an extension that gives older Keycloak versions page data that 26
+      // already provides.
       keycloakVersionTargets: {
-        "22-to-25": "coursemology-keycloakify-keycloak-theme-8.0.0.jar",
+        "22-to-25": false,
         "all-other-versions":
-          "retrocompat-coursemology-keycloakify-keycloak-theme-8.0.0.jar",
-      },
-      // This is a hook that will be called after the build is done
-      // but before the jar is created.
-      // You can use it to add/remove/edit your theme files.
-      postBuild: async (keycloakifyBuildOptions) => {
-        const fs = await import("fs/promises");
-        const path = await import("path");
-
-        await fs.writeFile(
-          path.join(keycloakifyBuildOptions.keycloakifyBuildDirPath, "foo.txt"),
-          Buffer.from(
-            [
-              "This file was created by the postBuild hook of the keycloakify vite plugin",
-              "",
-              "Resolved keycloakifyBuildOptions:",
-              "",
-              JSON.stringify(keycloakifyBuildOptions, null, 2),
-              "",
-            ].join("\n"),
-            "utf8",
-          ),
-        );
+          "coursemology-keycloakify-keycloak-theme-8.0.0.jar",
       },
     }),
   ],
